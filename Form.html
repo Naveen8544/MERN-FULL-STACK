@@ -3,34 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Reservation Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input, select, textarea, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkgreen;
+        }
+    </style>
 </head>
+
 <body>
-    <form >
 
-        <fieldset>
-            <legend>Reservation Details</legend>
+<form>
 
-        <label for="datepicker">choose Date</label>
-        <input type="date" id="datepicker" name="datepicker">
-<br>
-<br>
-        
-        <label for="selector">choose Dish:</label>
-        <select name="dishes" id="selector1">
+    <fieldset>
+        <legend>Reservation Details</legend>
+
+        <!-- Name -->
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+        <!-- Email -->
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+        <!-- Date -->
+        <label for="datepicker">Choose Date:</label>
+        <input type="date" id="datepicker" name="datepicker" required>
+
+        <!-- Time -->
+        <label for="time">Choose Time:</label>
+        <input type="time" id="time" name="time" required>
+
+        <!-- Dish -->
+        <label for="selector1">Choose Dish:</label>
+        <select name="dishes" id="selector1" required>
+            <option value="">-- Select Dish --</option>
             <option value="Pizza">Pizza</option>
             <option value="Pasta">Pasta</option>
             <option value="Salad">Salad</option>
-            </select>
-            <button type="submit">Submit</button>
-       
-<br>
-<br>
+        </select>
 
-            <textarea name="comments" id="comments" cols="30" rows="10" placeholder="Enter your comments here..."></textarea>
+        <!-- Quantity -->
+        <label for="qty">Quantity:</label>
+        <input type="number" id="qty" name="qty" min="1" max="10" required>
 
-    </form>
-    
+        <!-- Comments -->
+        <label for="comments">Comments:</label>
+        <textarea name="comments" id="comments" rows="4" placeholder="Enter your comments here..."></textarea>
+
+        <!-- Submit -->
+        <button type="submit">Submit</button>
+
+        <!-- Reset -->
+        <button type="reset">Reset</button>
+
+    </fieldset>
+
+</form>
 
 </body>
 </html>
